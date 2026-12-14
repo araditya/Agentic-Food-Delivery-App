@@ -1,6 +1,5 @@
-// Where Tiffin Relay and the restaurant sites it calls are published. tools/set_origins.mjs
-// rewrites these URLs (and the same URLs in the .hocon files and manifests) for local
-// testing or for production, from origins.json at the project root.
+// Where Tiffin Relay and the restaurant sites it calls are published.
+// Written by tools/build_all.mjs from origins.json: do not edit by hand.
 
 /**
  * The restaurants that publish their own agent site, with the page a visitor can open.

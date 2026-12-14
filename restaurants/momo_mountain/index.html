@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Momo Mountain: a made-up restaurant near HSR Layout, Bengaluru, for the Open Agentic Web demo. Menu, ingredients, allergens and branches, with an assistant.">
+    <title>Momo Mountain · menu and kitchen (demo)</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="restaurant.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body style="--theme: #24456b">
+    <header class="site-header">
+      <span class="brand">Momo Mountain</span>
+      <nav aria-label="Main navigation"><a href="#menu">Menu</a><a href="#kitchen">Kitchen</a><a href="#assistant">Ask us</a></nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <h1 id="welcome">Momo Mountain</h1>
+        <p>Tibetan, Momos · Hand-folded momos and thukpa from a family recipe from Kalimpong.</p>
+        <p id="demo-note" class="demo-note">Demo restaurant for the Open Agentic Web challenge. It is made up: nothing here is a real menu or a real kitchen.</p>
+        <p>Order online on <a id="order-link" href="#">Tiffin Relay</a>; this site does not take orders.</p>
+      </section>
+      <section id="branches" aria-labelledby="branches-heading">
+        <h2 id="branches-heading">Branches and hours</h2>
+        <ul id="branch-list"></ul>
+      </section>
+      <section id="kitchen" aria-labelledby="kitchen-heading">
+        <h2 id="kitchen-heading">From our kitchen</h2>
+        <ul id="kitchen-notes"></ul>
+      </section>
+      <section id="menu" aria-labelledby="menu-heading">
+        <h2 id="menu-heading">Menu, ingredients and allergens</h2>
+        <ul id="menu-list" class="menu-list"></ul>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Momo Mountain</h2>
+        <p>Ask what is in a dish, its allergens and spice level, or about our branches and hours. Other agent sites, such as Tiffin Relay, can ask the same questions.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Momo Mountain · a made-up restaurant for the Open Agentic Web demo · order on Tiffin Relay</footer>
+  </body>
+</html>

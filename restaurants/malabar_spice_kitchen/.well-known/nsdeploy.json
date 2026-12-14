@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "malabar_spice_kitchen",
+      "front_man": "malabar_spice_kitchen_assistant",
+      "aliases": [
+        "malabar_spice_kitchen",
+        "malabar_spice_kitchen_assistant"
+      ],
+      "url": "malabar_spice_kitchen"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

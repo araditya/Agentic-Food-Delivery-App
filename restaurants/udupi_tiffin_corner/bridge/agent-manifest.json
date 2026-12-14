@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "udupi_tiffin_corner"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

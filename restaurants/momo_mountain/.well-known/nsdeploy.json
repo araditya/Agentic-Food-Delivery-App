@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "momo_mountain",
+      "front_man": "momo_mountain_assistant",
+      "aliases": [
+        "momo_mountain",
+        "momo_mountain_assistant"
+      ],
+      "url": "momo_mountain"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

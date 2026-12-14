@@ -20,7 +20,7 @@ export class PaymentDialog {
     const details = {};
     for (const group of check.cart.restaurants) {
       const items = group.lines.map((line) => `${line.quantity} × ${line.name} (${line.lineTotal})`).join(", ");
-      const extras = [`items ${group.bill.itemTotal}`];
+      const extras = [`Items ${group.bill.itemTotal}`];
       if (group.bill.offer) {
         extras.push(group.bill.freeItem ? `free ${group.bill.freeItem}` : `offer −${group.bill.discount}`);
       }

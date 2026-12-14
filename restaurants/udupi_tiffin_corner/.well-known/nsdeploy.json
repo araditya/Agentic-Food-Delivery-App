@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "udupi_tiffin_corner",
+      "front_man": "udupi_tiffin_corner_assistant",
+      "aliases": [
+        "udupi_tiffin_corner",
+        "udupi_tiffin_corner_assistant"
+      ],
+      "url": "udupi_tiffin_corner"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

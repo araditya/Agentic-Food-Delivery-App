@@ -1,0 +1,21 @@
+{
+  "_comment": "Where each site is served. local uses three loopback host names so the sites are separate origins. Use --env local_ipv4 on a Linux machine without IPv6 (it serves Malabar from localhost:8082, still a separate origin by port). Before deploying, replace each production URL with the address your host gives that site, then run: node tools/build_all.mjs --env production",
+  "local": {
+    "tiffin_relay": "http://127.0.0.1:8080",
+    "udupi_tiffin_corner": "http://localhost:8081",
+    "malabar_spice_kitchen": "http://[::1]:8082",
+    "momo_mountain": "http://localhost:8083"
+  },
+  "local_ipv4": {
+    "tiffin_relay": "http://127.0.0.1:8080",
+    "udupi_tiffin_corner": "http://localhost:8081",
+    "malabar_spice_kitchen": "http://localhost:8082",
+    "momo_mountain": "http://localhost:8083"
+  },
+  "production": {
+    "tiffin_relay": "https://tiffin-relay.pages.dev",
+    "udupi_tiffin_corner": "https://udupi-tiffin-corner.pages.dev",
+    "malabar_spice_kitchen": "https://malabar-spice-kitchen.pages.dev",
+    "momo_mountain": "https://momo-mountain.pages.dev"
+  }
+}
