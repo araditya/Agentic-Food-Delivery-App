@@ -1,0 +1,89 @@
+{
+  "brand": "Tiffin Relay Assistant",
+  "networks": [
+    {
+      "name": "tiffin_relay",
+      "front_man": "relay_concierge",
+      "hocon": "./tiffin_relay.network.json",
+      "description": "Order food in plain words from restaurants within 5 miles of HSR Layout, Bengaluru: one cart across several restaurants, and you only approve the payment.",
+      "tags": [
+        "agentified-website",
+        "food-delivery",
+        "bengaluru"
+      ],
+      "sample_queries": [
+        "Order 2 full plates of chicken biryani from Nawab's HSR branch and 3 masala dosas from Udupi Tiffin Corner.",
+        "I want chicken momos from Momo Mountain.",
+        "Which restaurants near me serve pizza?",
+        "Does the fish curry at Malabar Spice Kitchen have coconut or mustard in it?",
+        "Order a salmon avocado roll from Sushi Ronin Bowl.",
+        "Can you book a table for four at Kebab Kothi tonight?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081",
+    "http://[::1]:8082",
+    "http://localhost:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the restaurant sites in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tiffin_relay",
+    "front_man": "relay_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#b3410e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tiffin_relay",
+        "front_man": "relay_concierge",
+        "aliases": [
+          "tiffin_relay",
+          "relay_concierge"
+        ],
+        "url": "tiffin_relay"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_session",
+      "set_delivery_address",
+      "find_restaurants",
+      "get_menu",
+      "add_to_cart",
+      "update_cart",
+      "place_order"
+    ]
+  }
+}

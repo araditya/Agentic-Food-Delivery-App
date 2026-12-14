@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "tiffin_relay"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

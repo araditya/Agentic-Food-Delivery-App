@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Tiffin Relay: a demo food delivery platform for HSR Layout, Bengaluru. Ask in plain words and the assistant finds the restaurants, fills one cart across several of them and asks you only to pay.">
+    <title>Tiffin Relay · HSR Layout food delivery (demo)</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#">Tiffin <span>Relay</span></a>
+      <nav aria-label="Main navigation"><a href="#assistant">Ask</a><a href="#cart">Cart</a><a href="#restaurants">Restaurants</a><a href="#demo">Demo settings</a></nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <h1 id="welcome">Say what you want to eat. Approve the payment. That's it.</h1>
+        <p>Order from several restaurants in one checkout, anywhere within 5 miles of HSR Layout, Bengaluru 560102.</p>
+        <p id="demo-note" class="demo-note">Developer demo for the Open Agentic Web challenge. The restaurants are made up, payments are simulated, and no food is cooked or delivered.</p>
+      </section>
+
+      <section id="address" class="address" aria-labelledby="address-heading">
+        <h2 id="address-heading" class="visually-hidden">Delivery address</h2>
+        <p id="address-summary" class="address-summary"></p>
+        <label for="address-select">Deliver to</label>
+        <select id="address-select"></select>
+        <div id="address-new" hidden>
+          <form id="address-form" class="address-form">
+            <label for="address-area">Area</label>
+            <select id="address-area"></select>
+            <label for="address-line">House, street</label>
+            <input id="address-line" maxlength="200" autocomplete="street-address">
+            <button type="submit">Use this address</button>
+          </form>
+        </div>
+        <p id="address-status" class="warning" role="status"></p>
+      </section>
+
+      <div class="top-layout">
+        <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Ask Tiffin Relay</h2>
+          <p>Ask for food in plain words, such as "2 plates of chicken biryani from Nawab's and 3 masala dosas from Udupi Tiffin Corner". The assistant finds the restaurants and branches that deliver to you, fills the cart, tells you about choices, offers and anything unavailable, and opens the payment for you to approve. It can also ask Udupi Tiffin Corner, Malabar Spice Kitchen and Momo Mountain about ingredients and allergens.</p>
+          <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You approve every payment yourself; the assistant never sees what you type in the payment dialog.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-tools">
+              <div data-ns-slot="agents"></div>
+              <details class="assistant-settings">
+                <summary>⚙ AI model settings</summary>
+                <div data-ns-slot="settings"></div>
+              </details>
+            </div>
+            <div data-ns-slot="chat"></div>
+          </div>
+        </section>
+
+        <aside class="side">
+          <section id="cart" class="cart" aria-labelledby="cart-heading">
+            <h2 id="cart-heading">Your cart</h2>
+            <p id="cart-empty">Your cart is empty. Ask the assistant, or add dishes from a restaurant's menu below.</p>
+            <ul id="cart-groups" class="cart-groups"></ul>
+            <p id="cart-issues" class="warning"></p>
+            <p id="cart-hints" class="hint"></p>
+            <p class="total-row">Platform fee <span id="cart-platform-fee">₹0</span></p>
+            <p class="total-row grand">To pay <strong id="cart-total">₹0</strong></p>
+            <label for="payment-method">Pay with</label>
+            <select id="payment-method"></select>
+            <button id="pay-button" type="button" disabled>Pay and place orders</button>
+            <p id="cart-status" role="status"></p>
+          </section>
+
+          <section id="receipt" class="receipt" aria-labelledby="receipt-title" hidden>
+            <h2 id="receipt-title">Checkout</h2>
+            <p id="receipt-summary"></p>
+            <ul id="receipt-orders" class="receipt-orders"></ul>
+          </section>
+        </aside>
+      </div>
+
+      <section id="restaurants" class="restaurants" aria-labelledby="restaurants-heading">
+        <h2 id="restaurants-heading">Restaurants that deliver around HSR Layout</h2>
+        <form id="restaurant-search-form" class="search">
+          <label for="restaurant-search">Search a restaurant or dish</label>
+          <input id="restaurant-search" type="search" maxlength="80">
+          <button type="submit">Search</button>
+        </form>
+        <div class="browse-layout">
+          <ul id="restaurant-list" class="restaurant-list"></ul>
+          <section id="menu-panel" class="menu-panel" aria-labelledby="menu-title" hidden>
+            <h2 id="menu-title">Menu</h2>
+            <p id="menu-branch" class="muted"></p>
+            <p id="menu-offers" class="hint"></p>
+            <ul id="menu-items" class="menu-items"></ul>
+            <p id="menu-status" role="status"></p>
+          </section>
+        </div>
+      </section>
+
+      <section id="demo" class="demo" aria-labelledby="demo-heading">
+        <h2 id="demo-heading">Demo settings</h2>
+        <p>Use these to see how the assistant handles closed kitchens and declined orders.</p>
+        <label for="scenario-clock">Clock</label>
+        <select id="scenario-clock"></select>
+        <label for="scenario-reject">When an order is placed</label>
+        <select id="scenario-reject"></select>
+      </section>
+    </main>
+    <footer>Tiffin Relay · a demo for the Open Agentic Web · made-up restaurants in real localities around HSR Layout, Bengaluru</footer>
+  </body>
+</html>

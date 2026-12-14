@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "tiffin_relay",
+      "front_man": "relay_concierge",
+      "aliases": [
+        "tiffin_relay",
+        "relay_concierge"
+      ],
+      "url": "tiffin_relay"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
