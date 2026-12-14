@@ -27,9 +27,9 @@
     "byok_router": "https://openrouter.ai/api/v1"
   },
   "allowed_peers": [
-    "http://localhost:8081",
-    "http://[::1]:8082",
-    "http://localhost:8083"
+    "https://udupi-tiffin-corner.pages.dev",
+    "https://malabar-spice-kitchen.pages.dev",
+    "https://momo-mountain.pages.dev"
   ],
   "peer_policy": {
     "mode": "closed",

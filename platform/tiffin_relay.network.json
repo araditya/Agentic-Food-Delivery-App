@@ -18,9 +18,9 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8081/udupi_tiffin_corner": "Udupi Tiffin Corner",
-    "http://[::1]:8082/malabar_spice_kitchen": "Malabar Spice Kitchen",
-    "http://localhost:8083/momo_mountain": "Momo Mountain"
+    "https://udupi-tiffin-corner.pages.dev/udupi_tiffin_corner": "Udupi Tiffin Corner",
+    "https://malabar-spice-kitchen.pages.dev/malabar_spice_kitchen": "Malabar Spice Kitchen",
+    "https://momo-mountain.pages.dev/momo_mountain": "Momo Mountain"
   },
   "commondefs": {
     "replacement_strings": {
@@ -57,9 +57,9 @@
         "website_add_to_cart",
         "website_update_cart",
         "relay_checkout",
-        "http://localhost:8081/udupi_tiffin_corner",
-        "http://[::1]:8082/malabar_spice_kitchen",
-        "http://localhost:8083/momo_mountain"
+        "https://udupi-tiffin-corner.pages.dev/udupi_tiffin_corner",
+        "https://malabar-spice-kitchen.pages.dev/malabar_spice_kitchen",
+        "https://momo-mountain.pages.dev/momo_mountain"
       ]
     },
     {
